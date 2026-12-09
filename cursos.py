@@ -35,3 +35,6 @@ class Cursos:
         if isinstance(valor, bool) or not isinstance(valor, int) or valor <= 0:
             raise ValueError("A carga horária deve ser um número inteiro maior que zero.")       
         self._carga_horaria = valor
+
+    def __str__ (self):
+        return (f"ID: {self.id} | Curso: {self.nome_curso} | Categoria: {self.categoria} | {self.carga_horaria}h")

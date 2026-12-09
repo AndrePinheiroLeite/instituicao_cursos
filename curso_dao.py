@@ -1,4 +1,5 @@
 import sqlite3
+from cursos import Cursos
 
 class CursoDAO:
     def __init__(self, db):
@@ -16,3 +17,20 @@ class CursoDAO:
             print("CURSO SALVO COM SUCESSO!: ")
         except sqlite3.Error as e:
             print(f"ERRO AO SALVAR CURSO: {e}")
+
+    def listar_todos(self):
+        self.db.cursor.execute("SELECT * FROM cursos")
+        linhas = self.db.cursor.fetchall()
+
+        cursos = []
+        for linha in linhas:
+            curso = Cursos(
+                id=linha[0],
+                nome_curso=linha[1],
+                categoria=linha[2],
+                carga_horaria=linha[3],
+            )
+            cursos.append(curso)
+
+
+        return cursos
