@@ -16,8 +16,9 @@ def menu():#Abre menu
             print("========PARA SAIR DIGITE OPÇÃO 0: =========================")
             print("======= PARA CADASTRAR UM CURSO DIGITE OPÇÃO 1:=========== ") 
             print("=======PARA VER TODOS OS CURSOS CADASTRADOS OPÇÃO 2:=======")
+            print("=======PARA ATUALIZAR ALGUM CURSO DIGITE 3=================")
             print("============================================================")
-            print("")
+            print("\n")
 
             try:  
                 opcao = int(input("Digite uma das opção: "))
@@ -48,10 +49,49 @@ def menu():#Abre menu
             elif opcao == 2:
                 cursos = curso_dao.listar_todos()
                 if not cursos:
-                    print("CURSO NÃO CADASTRADO! ")
+                    print("NENHUM CURSO CADASTRADO! ")
                 else:
                     for curso in cursos:
                         print(curso)
+        
+            elif opcao == 3:
+                cursos = curso_dao.listar_todos()
+                if not cursos:
+                    print("NENHUM CURSO CADASTRADO! ")
+                    continue 
+                else:
+                    for curso in cursos:
+                        print(curso)
+                try:
+                    id_verificador = int(input("Digite o numero do id para alterar: "))
+                except ValueError as e:
+                    print(f"DIGITE APENAS NÚMEROS QUE INDICA O ID: {e} ")
+                    continue
+                for curso in cursos:
+                    if curso.id == id_verificador:
+                        print(f"OPÇÃO: {curso.id}, CURSO ENCONTRADO! ")
+                        novo_curso = input("DIGITE O NOME DO NOVO CURSO: ")
+                        nova_categoria =input("DIGITE A NOVA CATEGORIA: ")
+
+                        while True:
+                            try:
+                                nova_carga_horaria = int(input("DIGITE A NOVA CARGA HORARIA EX(20, 50 200....): "))
+                                break
+                            except ValueError as e:
+                                print(f"CARGA HORARIA SÓ PERMITE NÚMEROS: {e}")    
+                        try:
+                            novo = Cursos(novo_curso,nova_categoria,nova_carga_horaria,id=curso.id)
+                        except ValueError as e:
+                            print(f"Erro: {e}")
+                            break #sai do for sem atualizar, já que os dados são inválidos
+
+                        curso_dao.atualizar_curso(novo)
+                        print("Curso atualizado com sucesso! ")
+                        break
+                else:
+                    print("ID NÃO ENCONTRADO!: ")
+                    continue
+        
 
             elif opcao == 0:
                 print("Você escolheu a opção 0, sair!...")
