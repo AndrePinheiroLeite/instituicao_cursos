@@ -34,3 +34,17 @@ class CursoDAO:
 
 
         return cursos
+
+    def atualizar_curso(self, curso):
+        try:
+            sql = """
+                UPDATE cursos
+                SET nome_curso = ?, categoria = ?, carga_horaria = ?
+                WHERE id = ?  
+            """
+            valores = (curso.nome_curso, curso.categoria, curso.carga_horaria, curso.id)
+            self.db.cursor.execute(sql, valores)
+            self.db.conexao.commit()
+            print("CURSO ATUALIZADO COM SUCESSO NO BANCO!")
+        except sqlite3.Error as e:
+            print(f"ERRO AO ATUALIZAR CURSO: {e}")
