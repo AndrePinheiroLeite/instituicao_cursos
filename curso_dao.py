@@ -48,3 +48,14 @@ class CursoDAO:
             print("CURSO ATUALIZADO COM SUCESSO NO BANCO!")
         except sqlite3.Error as e:
             print(f"ERRO AO ATUALIZAR CURSO: {e}")
+
+    def excluir_curso(self, id_excluir):
+        try:
+            sql = """
+                DELETE FROM cursos WHERE id = ?
+            """
+            self.db.cursor.execute(sql, (id_excluir,))
+            self.db.conexao.commit()
+            print("ID DELETADO COM SUCESSO DA BASE DE DADOS: ")
+        except sqlite3.Error as e:
+            print(f"ERRO AO DELETAR ID: {e}")

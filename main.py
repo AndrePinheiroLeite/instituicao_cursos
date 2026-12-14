@@ -54,9 +54,10 @@ def menu():#Abre menu
                 else:
                     for curso in cursos:
                         print(curso)
-        
+
+   #======================= COMEÇO DA OPÇÃO 3: ==========================================   
             elif opcao == 3:#OPÇÃO 3, ATUALIZA OS DADOS 
-                cursos = curso_dao.listar_todos()#TRÁS TODOS OS CURSOS CADASTRADOS DO BANCO E COLOCA DENTRO DA VARIAVEL (LISTA) CURSOS
+                cursos = curso_dao.listar_todos()#TRÁS TODOS OS CURSOS CADASTRADOS DO BANCO E COLOCA DENTRO DA VARIAVEL (LISTA) CURSOS   
                 if not cursos:#TESTA SE TEM ALGUM CURSO CADASTRADO NO BANCO 
                     print("NENHUM CURSO CADASTRADO! ")#SE TIVER VAZIO VAI MOSTRAR ESSA MENSAGEM
                     continue #VOLTA PARA O INÍCIO DO WHILE DO MENU, MOSTRANDO AS OPÇÕES DE NOVO
@@ -92,6 +93,48 @@ def menu():#Abre menu
                 else:#SE O FOR TERMINOU SEM ACHAR O ID (SEM O BREAK ACIMA)
                     print("ID NÃO ENCONTRADO!: ")#MOSTRA ESSA MENSAGEM 
                     continue#VOLTA PARA O INÍCIO DO WHILE DO MENU
+#============================ FINAL DO MENU 3 ===================================================
+
+            elif opcao == 4:
+                cursos = curso_dao.listar_todos()
+                if not cursos:#TESTA SE TEM ALGUM CURSO CADASTRADO NO BANCO 
+                    print("NENHUM CURSO CADASTRADO! ")#SE TIVER VAZIO VAI MOSTRAR ESSA MENSAGEM
+                    continue #VOLTA PARA O INÍCIO DO WHILE DO MENU, MOSTRANDO AS OPÇÕES DE NOVO
+                else:#SENÃO
+                    for curso in cursos:#VAI PERCORRER TODOS OS CURSOS CADASTRADOS
+                        print(curso)#MOSTRANDO UM POR UM 
+                try:
+                    id_deletar = int(input("DIGITE UM ID DE CURSO PARA DELETAR: "))
+                except ValueError as e:
+                    print("NUMERO DE ID INVÁLIDO!")
+                    continue
+                print(f"ID SELECIONADO: {id_deletar}")
+                for curso in cursos:
+                    if curso.id == id_deletar:
+                        print(f"ID: {id_deletar}, ENCONTRADO!")
+
+                        while True:
+                            confimador = input("TEM CERTEZA QUE QUER DELETAR DIGITE S/N").strip().lower()
+                            if(confimador == "s"):
+                                curso_dao.excluir_curso(curso.id)
+                                print("CURSO EXCLUÍDO COM SUCESSO:")
+                                break#ESSE BREAK SAI DO WHILE
+                            elif confimador == "n":
+                                print("EXCLUSÃO CANCELADA COM SUCESSO!")
+                                break
+                            else:
+                                print("DIGITE APENAS S ou N!")
+                        break#ESTE AQUI SAI DO FOR (FICA FORA DO WHILE, ALINHADO COM ELE)
+                else:
+                    print("ID NÃO ENCONTRADO! ")
+                    continue
+
+            elif opcao == 0:#OPÇÃO 0, SAIR DO PROGRAMA!
+                print("Você escolheu a opção 0, sair!...")
+                break
+            else:#CASO DIGITE NENHUMA DAS OPÇÃO
+                print("Você precisa escolher uma das opção de (ex: 1, 2, 5.....)")
+                break
 
     finally:
         db.fechar() #FECHA O BANCO COM SEGURANÇA
