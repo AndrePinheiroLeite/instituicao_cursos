@@ -9,7 +9,7 @@ class ConexaoBanco:
     def conectar (self):
         """ABRE A CONEXÃO COM BANCO DE DADOS SQLTE"""
         try:
-            self.conexao = sqlite3.connect(self.nome_banco)
+            self.conexao = sqlite3.connect(self.nome_banco,check_same_thread=False)
             self.cursor = self.conexao.cursor()
             self.cursor.execute("PRAGMA foreign_keys = ON;")
             print("[LOG] CONEXÃO COM O BANCO DE DADOS ESTABELECIDA COM SUCESSO! ")

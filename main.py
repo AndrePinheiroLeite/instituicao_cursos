@@ -3,6 +3,7 @@ from database import ConexaoBanco
 from cursos import Cursos
 
 
+
 def menu():#Abre menu
     db = ConexaoBanco()
     db.conectar()
