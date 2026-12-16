@@ -18,10 +18,15 @@
         </tr>
         {% for curso in cursos %}
         <tr>
+          
             <td>{{ curso.id }}</td>
             <td>{{ curso.nome_curso }}</td>
             <td>{{ curso.categoria }}</td>
             <td>{{ curso.carga_horaria }}</td>
+            <td>
+                <a href="/editar/{{ curso.id }}">Editar</a>                                
+                <a href="/excluir/{{ curso.id }}" onclick="return confirm('Tem certeza que deseja excluir este curso?')">Excluir</a>
+            </td>
         </tr>
         {% endfor %}
     </table>
